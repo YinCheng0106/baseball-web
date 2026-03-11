@@ -1,4 +1,5 @@
-import { Geist, Geist_Mono, Inter } from "next/font/google"
+import { Geist_Mono, Inter } from "next/font/google"
+import localFont from "next/font/local"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -11,6 +12,12 @@ const fontMono = Geist_Mono({
   variable: "--font-mono",
 })
 
+const cubic11 = localFont({
+  src: "./font/Cubic_11.woff2",
+  variable: "--font-retro",
+  display: "swap",
+})
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -18,9 +25,9 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="zh-Hant"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", inter.variable)}
+      className={cn(cubic11.variable, "antialiased", fontMono.variable, inter.variable, "font-sans")}
     >
       <body>
         <ThemeProvider>{children}</ThemeProvider>
